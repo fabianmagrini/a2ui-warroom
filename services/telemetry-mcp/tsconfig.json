@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "paths": {
+      "@warroom/contracts": ["../../packages/contracts/src/index.ts"],
+      "@warroom/scenario": ["../../packages/scenario/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

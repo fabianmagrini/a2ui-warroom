@@ -1,0 +1,37 @@
+{
+  "name": "a2ui-warroom",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,telemetry,db,release -c cyan,magenta,yellow,green \"pnpm dev:web\" \"pnpm --filter @warroom/telemetry-mcp dev\" \"pnpm --filter @warroom/db-agent dev\" \"pnpm --filter @warroom/release-agent dev\"",
+    "dev:web": "pnpm --filter @warroom/web dev",
+    "dev:protocols": "concurrently -k -n telemetry,db,release \"pnpm --filter @warroom/telemetry-mcp dev\" \"pnpm --filter @warroom/db-agent dev\" \"pnpm --filter @warroom/release-agent dev\"",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run --exclude tests/protocol/**",
+    "test:unit": "vitest run tests/unit",
+    "test:contract": "vitest run tests/contract",
+    "test:protocol": "vitest run tests/protocol",
+    "test:e2e": "playwright test",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome lint .",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "doctor": "tsx scripts/doctor.ts"
+  },
+  "devDependencies": {
+    "@a2ui/agent": "0.1.0",
+    "@a2ui/web_core": "0.15.0",
+    "@ag-ui/core": "1.0.4",
+    "@biomejs/biome": "2.3.6",
+    "@playwright/test": "1.56.1",
+    "@types/node": "24.10.1",
+    "concurrently": "9.2.1",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vitest": "4.0.8"
+  }
+}

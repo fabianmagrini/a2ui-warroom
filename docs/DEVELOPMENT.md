@@ -2,13 +2,10 @@
 
 ## Prerequisites
 
-The compatibility spike will pin:
+- Node.js 22 or newer (`.node-version` pins 22)
+- pnpm 10.33.0
 
-- Node.js version
-- pnpm version
-- Exact A2UI, AG-UI, MCP, and A2A package versions
-
-Do not rely on globally floating SDK versions after the lockfile is created.
+The lockfile pins A2UI React/Web Core 0.15.0 (the v1 wire implementation), A2UI Agent 0.1.0, AG-UI 1.0.4, MCP SDK 1.32.2, and A2A SDK 1.3.0.
 
 ## Intended services
 
@@ -30,7 +27,9 @@ pnpm doctor
 pnpm check
 ```
 
-`pnpm doctor` should eventually verify versions, environment variables, port availability, service health, and A2UI v1.0 fixture validation.
+`pnpm doctor` verifies the local runtime and required workspace files. `pnpm check` runs formatting, linting, type checking, unit and contract tests, and production builds.
+
+Run `pnpm test:e2e` separately while the four local ports are free; Playwright starts the complete system and exercises the incident through mitigation.
 
 ## Environment files
 

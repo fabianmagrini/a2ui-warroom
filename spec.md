@@ -507,12 +507,12 @@ Native development is established before Docker packaging.
 
 | Decision | Required outcome |
 |---|---|
-| Exact package versions | Known-compatible pinned versions |
-| A2UI React imports | Confirmed v1.0 entry points and registration APIs |
-| AG-UI mapping | Exact event and payload mapping |
-| A2A transport | JSON-RPC or REST, with rationale |
-| SSE runtime | Verified streaming and cancellation behavior |
-| Validation | Location and mechanism for official schema checks |
+| Exact package versions | Node 22; pnpm 10.33.0; A2UI React/Web Core 0.15.0; A2UI Agent 0.1.0; AG-UI 1.0.4; MCP 1.32.2; A2A 1.3.0 |
+| A2UI React imports | `@a2ui/react` catalog, `MessageProcessor`, and `A2uiSurface`; Express compilation through `@a2ui/agent` |
+| AG-UI mapping | Official `RUN_STARTED`/`RUN_FINISHED` lifecycle; A2UI remains an opaque protocol payload; see `docs/PROTOCOLS.md` |
+| A2A transport | Official SDK JSON-RPC with agent-card discovery; see ADR 0006 |
+| SSE runtime | Verified progressive frames; client cleanup cancels; reconnect restarts the deterministic run |
+| Validation | Zod application schemas plus A2UI catalog/Express compilation and negative v0.9 contract tests |
 | Deployment target | Deferred unless required by runtime constraints |
 
 These are implementation findings, not reasons to delay the repository plan.

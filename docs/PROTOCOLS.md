@@ -23,7 +23,16 @@ Required message coverage:
 
 AG-UI frames run lifecycle, tool activity, state changes, and A2UI payload delivery. It must not reinterpret A2UI component or data semantics.
 
-The compatibility spike will document the exact event mapping. Until then, event names in the specification are requirements rather than verified SDK APIs.
+The stream uses the official `@ag-ui/core` v1 event discriminators. The server emits `RUN_STARTED` before investigation and `RUN_FINISHED` after the deterministic evidence is assembled. Each lifecycle event carries `threadId` and `runId`; the start event also advertises `PROTOCOL_VERSION`. A2UI messages are transported alongside the lifecycle as opaque protocol payloads and retain their own semantics.
+
+| War Room transition | AG-UI event | A2UI effect |
+|---|---|---|
+| Trigger incident | `RUN_STARTED` | none |
+| Telemetry arrives | trace/tool evidence | `createSurface` for the metric surface |
+| Diagnosis assembled | state snapshot in the application stream | surface cards become visible |
+| Approval is ready | `RUN_FINISHED` | interactive functions remain available |
+
+The TanStack Start endpoint uses SSE. Events are written as individual frames, and the browser closes the `EventSource` on completion or component cleanup. A reconnect starts a fresh deterministic run; durable resume/deduplication is deferred to M2-05.
 
 ## MCP
 
@@ -42,7 +51,7 @@ Each call records:
 
 The Start server discovers and invokes TypeScript specialist agents through the official A2A SDK. Agent cards and task results are captured as redacted evidence.
 
-JSON-RPC versus REST remains a compatibility-spike decision. Do not create a private imitation transport.
+The selected transport is official A2A JSON-RPC with agent-card discovery. See [ADR 0006](./adr/0006-use-a2a-json-rpc.md).
 
 ## Correlation
 

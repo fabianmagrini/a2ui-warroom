@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./src/*"],
+      "@warroom/contracts": ["../../packages/contracts/src/index.ts"],
+      "@warroom/scenario": ["../../packages/scenario/src/index.ts"],
+      "@warroom/observability": ["../../packages/observability/src/index.ts"],
+      "@warroom/a2ui-catalog": ["../../packages/a2ui-catalog/src/index.ts"]
+    },
+    "jsx": "react-jsx"
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"]
+}

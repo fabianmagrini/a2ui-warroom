@@ -6,7 +6,7 @@ The project follows a **protocol-first skeleton, demo-first expansion** strategy
 
 ## Status
 
-The repository is currently in the planning and compatibility-spike phase. The authoritative product scope is in [spec.md](./spec.md), and implementation tasks are tracked in [docs/BACKLOG.md](./docs/BACKLOG.md).
+The deterministic MVP is implemented. It runs a complete incident investigation across separate MCP and A2A processes, renders A2UI v1 surfaces, exposes correlated protocol evidence, and completes the approval and rollback path.
 
 ## Architecture
 
@@ -21,7 +21,7 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) and [docs/PROTOCOLS.md](./doc
 
 ## Development
 
-The executable workspace will be created during Milestone 0. The intended developer interface is:
+Use Node 22 and pnpm 10.33.0, then run:
 
 ```bash
 pnpm install
@@ -31,7 +31,7 @@ pnpm test:protocol
 pnpm test:e2e
 ```
 
-These commands are targets, not yet implemented. Do not report them as passing until the workspace scripts exist.
+`pnpm dev` starts the Start app and all three protocol peers. Open `http://localhost:3000` and select **Trigger incident**.
 
 ## Documentation
 
