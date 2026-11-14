@@ -516,3 +516,83 @@ Native development is established before Docker packaging.
 | Deployment target | Deferred unless required by runtime constraints |
 
 These are implementation findings, not reasons to delay the repository plan.
+
+## 22. Non-Functional Requirements
+
+### Accessibility
+
+- Primary operator workflows must be keyboard accessible.
+- Custom catalog components must expose meaningful labels and status semantics.
+- Status must not rely on color alone.
+- Motion must respect reduced-motion preferences.
+- The demo target is WCAG 2.2 AA for implemented flows.
+
+### Performance
+
+- Local slider feedback should be perceived within 100 ms.
+- The initial shell should remain usable while protocol services connect.
+- Inspector rendering must not block application of A2UI messages.
+- Event history must use bounded retention or virtualization when necessary.
+
+### Reliability
+
+- Reset must restore a clean session without restarting processes.
+- Duplicate stream events must not duplicate UI.
+- Protocol calls require explicit deadlines and structured errors.
+- Partial protocol failure must leave the operator with a retry or reset path.
+
+### Security and privacy
+
+- Every external message is validated at its process boundary.
+- Sensitive server context is redacted before browser delivery.
+- Logs contain trace metadata rather than unredacted sensitive payloads.
+- The deterministic baseline contains no real credentials or production identifiers.
+
+### Compatibility
+
+- Exact Node, pnpm, browser, and SDK versions are recorded by the compatibility spike.
+- Chromium is the initial automated browser target; additional support is documented when verified.
+
+## 23. Engineering Definition of Done
+
+A backlog item is complete only when:
+
+- Its acceptance criteria are met.
+- Relevant unit, schema, contract, integration, or end-to-end tests pass.
+- Formatting, linting, type checking, and production build checks pass when available.
+- Success and relevant failure behavior are handled.
+- Protocol evidence remains correlated and redacted.
+- User-visible and architectural changes are documented.
+- An ADR records any durable architecture change.
+- The change introduces no unrelated modifications.
+
+The target repository-wide gate is `pnpm check`. Contributors and coding agents must report the checks actually run and must not claim unavailable checks as passing.
+
+## 24. Agentic Development Requirements
+
+- Root agent instructions live in `AGENTS.md`.
+- Work is selected from `docs/BACKLOG.md` and respects declared dependencies.
+- Tasks are small enough to implement and verify independently.
+- Agents inspect existing code and tests before adding abstractions.
+- Tests and documentation are part of the same change as implementation.
+- Generated output, environment secrets, logs, and test artifacts are never committed.
+- Architecture, trust-boundary, or protocol changes require an ADR.
+- The baseline development and test loop must not require public-network access after dependencies are installed.
+
+## 25. Requirements Traceability
+
+| Requirement | Milestone | Planned evidence |
+|---|---|---|
+| A2UI v1.0 only | M0 | Version contract tests and invalid v0.9 fixture |
+| Basic and custom catalogs | M0 | Renderer component and catalog validation tests |
+| Progressive AG-UI delivery | M0 | Streaming integration test |
+| Real MCP boundary | M0 | Cross-process tool integration test |
+| Real A2A boundary | M0 | Discovery and task integration test |
+| Bidirectional A2UI functions | M0 | Function correlation contract test |
+| Incident state machine | M1 | Unit tests and Playwright assertions |
+| Slider feedback below 100 ms | M1/M3 | Deterministic performance test |
+| Secure break-glass hydration | M1 | Negative secret-isolation tests |
+| Evidence-backed inspector | M2 | Trace correlation integration tests |
+| Recoverable SSE interruption | M2 | Reconnection and deduplication test |
+| Complete demo narrative | M3 | Playwright happy-path test |
+| Accessible operator flow | M3 | Automated and manual accessibility checks |
