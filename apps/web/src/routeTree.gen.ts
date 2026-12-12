@@ -29,7 +29,9 @@ const IncidentsIncidentIdRoute = IncidentsIncidentIdRouteImport.update({
   id: '/incidents/$incidentId',
   path: '/incidents/$incidentId',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() =>
+  import('./routes/incidents.$incidentId.lazy').then((d) => d.Route),
+)
 const ApiIncidentsIncidentIdMessagesRoute =
   ApiIncidentsIncidentIdMessagesRouteImport.update({
     id: '/api/incidents/$incidentId/messages',

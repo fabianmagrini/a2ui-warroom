@@ -41,6 +41,7 @@ Commit `.env.example`, never `.env`. The deterministic baseline should require n
 - Prefer inspector evidence over ad hoc console logging.
 - Do not log full unredacted protocol payloads.
 - Reproduce protocol defects with checked-in fixtures.
+- Keep the incident route client-rendered and lazy-loaded: `@a2ui/react` registers custom elements and must not be evaluated in the Node.js SSR module graph.
 
 ## Generated files
 
